@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coy — Discover Tab
 
-## Getting Started
+A mobile-first swipe discovery experience built for the **Coy SDE Intern Assignment** using **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and a **JSON-backed persistence layer**.
 
-First, run the development server:
+## Features
+
+- **Tab Bar Navigation**: Includes a blank placeholder **Home** tab and the full **Discover** tab.
+- **32 Seeded Profiles**: Realistic mock profiles with name, age, photo (with initials fallback), bio, city/college, and interests. 10 seeded profiles have already liked the logged-in user so matches happen naturally during a demo.
+- **Swipe & Drag Gestures**: Pointer/touch drag gestures with rotation and `LIKE` / `PASS` stamps on mobile and desktop, plus accessible **Pass** / **Like** buttons and `ArrowLeft` / `ArrowRight` keyboard shortcuts.
+- **Double-Blind Privacy**: `hasLikedCurrentUser` is strictly server-side and is stripped by `toPublicProfile()` before any `/feed` response. Passing on someone who liked you never reveals their like, and swiped profiles never reappear.
+- **Mutual Matching**: Mutual likes trigger an **"It's a match!"** modal and persist to the **Matches** view across page reloads.
+
+## API Endpoints
+
+Both `/feed`, `/swipe`, `/matches` (via Next.js `rewrites`) and `/api/feed`, `/api/swipe`, `/api/matches` are supported:
+
+- `GET /feed` — Returns unswiped profiles (sanitized without `hasLikedCurrentUser`).
+- `POST /swipe` — Body `{ "profileId": string, "action": "like" | "pass" }`. Records the swipe and returns `{ "matched": boolean, "match"?: ... }`. Rejects duplicate swipes (`409`).
+- `GET /matches` — Returns all mutual matches sorted newest-first.
+- `POST /api/reset` — Resets swipes and matches to the initial seeded state for demo replay.
+
+## Running Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+```

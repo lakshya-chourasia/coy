@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    return [
+      { source: "/feed", destination: "/api/feed" },
+      { source: "/swipe", destination: "/api/swipe" },
+      { source: "/matches", destination: "/api/matches" },
+    ];
   },
 };
 
